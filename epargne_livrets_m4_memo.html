@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mémo — Arbitrer entre supports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cambria&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --prune:#8C1E70; --prune-dark:#5E1349; --prune-light:#F4E6EE;
+    --vert:#283C28; --gris:#3C3C3C; --gris-moy:#8A7A85; --trame:#E8DCE5; --fond:#FAF6F8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--gris);font-family:'Karla',Calibri,system-ui,sans-serif;font-size:15px;line-height:1.5;}
+  .page{max-width:1000px;margin:0 auto;padding:26px 22px 60px;}
+  header.top{border:2px solid var(--prune);border-radius:8px;padding:16px 20px;margin-bottom:8px;}
+  header.top .marque{font-family:Cambria,Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--prune);margin:0 0 2px;}
+  header.top h1{font-family:Cambria,Georgia,serif;font-weight:400;font-size:1.5rem;color:var(--prune);margin:0;}
+  header.top h1 em{font-style:italic;font-weight:700;}
+  .maj{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--gris-moy);margin:10px 0 22px;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:11px;font-size:.74rem;font-weight:700;letter-spacing:.02em;}
+  .badge.live{background:#E7F3EC;color:#1F5537;border:1px solid #BFE0CC;}
+  .badge.local{background:#FDF3E7;color:#8A5A00;border:1px solid #E9D3AC;}
+  .badge.wait{background:#EFEFEF;color:#666;border:1px solid #DDD;}
+  h2.sec{background:var(--prune-dark);color:#fff;font-family:Cambria,Georgia,serif;font-size:1.05rem;font-weight:700;
+         margin:26px 0 0;padding:9px 16px;border-radius:6px 6px 0 0;}
+  .bloc{border:1px solid var(--trame);border-top:none;border-radius:0 0 6px 6px;padding:16px 16px 6px;}
+  table{width:100%;border-collapse:collapse;margin-bottom:12px;}
+  th{background:var(--prune);color:#fff;font-size:.8rem;font-weight:700;text-align:left;padding:9px 10px;border:1px solid var(--prune);}
+  td{padding:8px 10px;border:1px solid var(--trame);font-size:.87rem;vertical-align:middle;}
+  tbody tr:nth-child(odd) td{background:var(--fond);}
+  td.produit{font-weight:700;color:var(--prune-dark);background:var(--prune-light)!important;}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  td.centre{text-align:center;}
+  .note{font-size:.8rem;color:var(--gris-moy);font-style:italic;margin:0 0 14px;}
+  ul{margin:6px 0 14px;padding-left:20px;}
+  li{margin-bottom:5px;font-size:.88rem;}
+  .encadre{background:var(--prune-light);border-radius:6px;padding:12px 15px;margin:6px 0 14px;font-size:.87rem;}
+  .encadre .t{font-weight:700;color:var(--prune-dark);text-transform:uppercase;font-size:.74rem;letter-spacing:.06em;display:block;margin-bottom:5px;}
+  .formule{background:var(--vert);color:#fff;border-radius:6px;padding:12px 15px;text-align:center;font-size:.98rem;margin:10px 0 14px;}
+  .exemple{border-left:3px solid var(--prune);background:var(--fond);padding:10px 14px;margin:6px 0 14px;font-size:.87rem;}
+  footer.bot{margin-top:34px;padding-top:12px;border-top:1px solid var(--trame);text-align:center;font-size:.72rem;color:var(--gris-moy);line-height:1.6;}
+  .err{background:#FBF1F1;border:1px solid #EDD2D2;color:#8D2F2F;padding:10px 14px;border-radius:6px;font-size:.85rem;margin-bottom:14px;display:none;}
+  .err.show{display:block;}
+  @media print{
+    body{font-size:12px;} .page{padding:0;max-width:none;}
+    h2.sec{page-break-after:avoid;} table{page-break-inside:avoid;}
+    .bloc{page-break-inside:avoid;} .maj{margin-bottom:12px;}
+  }
+.imprimer{display:inline-block;background:var(--prune);color:#fff;border:0;padding:8px 14px;border-radius:4px;font-size:14px;cursor:pointer;margin:0 0 6px}.imprimer:hover{background:var(--prune-dark)}@media print{.imprimer{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="marque">Les fiches Mémo TMK Performances</p>
+    <h1><em>« Arbitrer entre supports »</em></h1>
+  </header>
+
+  <button class="imprimer" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+
+
+  <h2 class="sec">I — Il n'y a pas de « meilleur placement »</h2>
+  <div class="bloc">
+    <ul>
+      <li>Un produit n'a d'intérêt que s'il correspond à une situation donnée : le même contrat peut être excellent pour un client et inadapté pour un autre.</li>
+      <li>Arbitrer, c'est faire correspondre une situation et une enveloppe — pas classer les produits du plus rentable au moins rentable.</li>
+      <li>Une bonne répartition commence toujours par les bonnes questions, jamais par un catalogue de taux.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">II — La méthode en trois temps, dans cet ordre</h2>
+  <div class="bloc">
+    <table>
+      <thead><tr><th style="width:22%">Temps</th><th>Ce qu'on construit</th><th style="width:30%">Ce qui prime</th></tr></thead>
+      <tbody>
+        <tr><td class="produit">1. Sécuriser</td><td>La réserve de précaution : une somme disponible immédiatement, sans aucun risque. Tant qu'elle n'est pas constituée, on ne place rien ailleurs.</td><td>Disponibilité et absence de risque</td></tr>
+        <tr><td class="produit">2. Dater</td><td>Le projet daté : achat d'un logement, financement d'études…</td><td>La disponibilité à l'échéance l'emporte sur le rendement</td></tr>
+        <tr><td class="produit">3. Optimiser</td><td>Le reste, qui n'est ni la réserve ni le projet, part vers le long terme.</td><td>Le rendement sur la durée</td></tr>
+      </tbody>
+    </table>
+    <div class="encadre"><span class="t">À retenir</span>On sécurise d'abord, on date ensuite, on optimise en dernier. Inverser cet ordre, c'est la source de la moitié des erreurs.</div>
+  </div>
+
+  <h2 class="sec">III — Croiser le besoin du client et les critères du produit</h2>
+  <div class="bloc">
+    <table>
+      <thead><tr><th>Les quatre questions posées au client</th><th>Les quatre critères du produit</th></tr></thead>
+      <tbody>
+        <tr><td>Pourquoi faire ?</td><td>La liquidité</td></tr>
+        <tr><td>Pour quand ?</td><td>Le rendement</td></tr>
+        <tr><td>L'argent doit-il rester disponible ?</td><td>Le risque</td></tr>
+        <tr><td>Que se passe-t-il à la fin ?</td><td>La fiscalité</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Si un choix paraît flou, c'est presque toujours qu'il manque l'une des quatre réponses du client : on y revient.</p>
+    <div class="encadre"><span class="t">Le plafond n'est pas un objectif</span>
+      C'est une limite qui oblige à répartir. Quand une enveloppe est pleine, on ne cherche pas à y mettre davantage : on se demande où va la suite.
+      Les plafonds en vigueur figurent dans le mémo du module 2.</div>
+  </div>
+
+  <h2 class="sec">IV — Les cinq erreurs d'arbitrage</h2>
+  <div class="bloc">
+    <table>
+      <thead><tr><th style="width:38%">Erreur</th><th>Pourquoi c'est une erreur</th></tr></thead>
+      <tbody>
+        <tr><td class="produit">Tout laisser sur l'épargne de précaution</td><td>C'est rassurant, mais l'inflation fait perdre du pouvoir d'achat sans bruit.</td></tr>
+        <tr><td class="produit">Bloquer l'argent d'un projet proche</td><td>La disponibilité le jour venu vaut plus qu'un peu de rendement.</td></tr>
+        <tr><td class="produit">Choisir sur le seul taux</td><td>C'est comparer des produits qui ne jouent pas le même rôle.</td></tr>
+        <tr><td class="produit">Ouvrir un produit long pour un besoin court</td><td>Même excellent sur le papier, le produit est mal choisi si l'horizon ne correspond pas.</td></tr>
+        <tr><td class="produit">Ignorer ce que le client détient ailleurs</td><td>On arbitre sans connaître la situation globale.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec">V — Le suivi et les règles de conduite</h2>
+  <div class="bloc">
+    <p style="font-weight:700;color:var(--prune-dark);margin:12px 0 6px;">Revoir la répartition</p>
+    <ul>
+      <li>À chaque changement de vie : naissance, départ à la retraite, forte variation des revenus…</li>
+      <li>À l'approche d'un projet : plus l'échéance se rapproche, plus on sécurise progressivement l'épargne vers des supports garantis.</li>
+    </ul>
+    <p style="font-weight:700;color:var(--prune-dark);margin:12px 0 6px;">Quatre règles</p>
+    <ul>
+      <li>Ne jamais promettre un rendement futur, sur aucun support.</li>
+      <li>Ne jamais comparer un produit garanti et un produit risqué sur leur seule performance : ils ne jouent pas le même rôle.</li>
+      <li>Ne pas décider à la place du client : on éclaire, on explique avantages et contraintes, le client décide.</li>
+      <li><b>Ne rien proposer avant d'avoir vérifié la réserve de précaution</b> — la seule règle sans aucune exception.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">L'essentiel</h2>
+  <div class="bloc">
+    <ul>
+      <li>Il n'y a pas de bon produit dans l'absolu, seulement un produit adapté à une situation.</li>
+      <li>L'ordre est inviolable : sécuriser, dater, optimiser.</li>
+      <li>Arbitrer, c'est croiser les attentes du client et les critères du produit.</li>
+      <li>Un plafond n'est pas un but : il force la répartition.</li>
+      <li>Connaître les cinq erreurs pour les éviter.</li>
+      <li>Toute répartition se revoit au moindre changement de vie.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">Sources</h2>
+  <div class="bloc">
+    <ul>
+      <li>Capsule du module 4 « Arbitrer entre supports » et sa transcription.</li>
+      <li>Plafonds et taux des supports : mémo du module 2, alimenté par la table <i>parametres_epargne</i> du LMS TMK Performances.</li>
+    </ul>
+  </div>
+
+  <footer class="bot">
+    TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A<br>
+    <span id="src-note"></span>
+  </footer>
+</div>
+
+</body>
+</html>
